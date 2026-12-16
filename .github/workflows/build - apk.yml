@@ -17,20 +17,38 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "20"
 
-            - name: Setup Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
-          
-      - name: Prepare Capacitor
+          java-version: "21"
+
+      - name: Setup Android & Capacitor
         run: |
-          mkdir www
-          cp *.html www/index.html
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          else
+            first_html=$(ls *.html 2>/dev/null | head -n 1)
+            if [ -n "$first_html" ]; then
+              cp "$first_html" www/index.html
+            else
+              echo "Walang .html file na nakita sa repository."
+              exit 1
+            fi
+          fi
+
+          cat << 'EOF' > package.json
+          {
+            "name": "magenta-predators-attendance",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
           npx cap init "Magenta Predators Attendance" "com.magentapredators.attendance" --web-dir www
           npx cap add android
           npx cap sync android
