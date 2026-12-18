@@ -1,0 +1,9 @@
+{
+  "appId": "com.magentapredators.app",
+  "appName": "Magenta Predators",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
