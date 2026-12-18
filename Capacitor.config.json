@@ -4,6 +4,8 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
-    "androidScheme": "https"
+    "url": "https://reynon21.github.io/Magenta-Predators-app/",
+    "androidScheme": "https",
+    "cleartext": true
   }
 }
